@@ -9,6 +9,7 @@ public class ClientRegistrationResponseDTO {
 
     private final Long id;
     private final String name;
+    private final String motherName;
     private final String email;
     private final String cpf;
     private final String accountNumber;
@@ -19,6 +20,7 @@ public class ClientRegistrationResponseDTO {
     public ClientRegistrationResponseDTO(
             Long id,
             String name,
+            String motherName,
             String email,
             String cpf,
             String accountNumber,
@@ -28,6 +30,7 @@ public class ClientRegistrationResponseDTO {
 
         this.id = id;
         this.name = name;
+        this.motherName = motherName;
         this.email = email;
         this.cpf = cpf;
         this.accountNumber = accountNumber;
@@ -42,6 +45,10 @@ public class ClientRegistrationResponseDTO {
 
     public String getName() {
         return name;
+    }
+
+    public String getMotherName() {
+        return motherName;
     }
 
     public String getEmail() {

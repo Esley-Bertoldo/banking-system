@@ -59,6 +59,7 @@ public class ClientService {
         return new ClientRegistrationResponseDTO(
                 client.getId(),
                 client.getName(),
+                client.getMotherName(),
                 client.getEmail(),
                 client.getCpf(),
                 account.getAccountNumber(),

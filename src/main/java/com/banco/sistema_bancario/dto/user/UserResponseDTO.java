@@ -7,6 +7,7 @@ public class UserResponseDTO {
 
     private final Long id;
     private final String name;
+    private final String motherName;
     private final String email;
     private final String cpf;
     private final String accountNumber;
@@ -14,9 +15,10 @@ public class UserResponseDTO {
     private final BigDecimal balance;
     private final AccountStatus status;
 
-    public UserResponseDTO(Long id, String name, String email, String cpf, String accountNumber, String agency, BigDecimal balance, AccountStatus status) {
+    public UserResponseDTO(Long id, String name, String motherName, String email, String cpf, String accountNumber, String agency, BigDecimal balance, AccountStatus status) {
         this.id = id;
         this.name = name;
+        this.motherName = motherName;
         this.email = email;
         this.cpf = cpf;
         this.accountNumber = accountNumber;
@@ -31,6 +33,10 @@ public class UserResponseDTO {
 
     public String getName() {
         return name;
+    }
+
+    public String getMotherName() {
+        return motherName;
     }
 
     public String getEmail() {

@@ -32,6 +32,7 @@ public class UserService {
         return new UserResponseDTO(
                 client.getId(),
                 client.getName(),
+                client.getMotherName(),
                 client.getEmail(),
                 client.getCpf(),
                 account.getAccountNumber(),
