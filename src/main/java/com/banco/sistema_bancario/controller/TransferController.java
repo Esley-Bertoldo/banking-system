@@ -1,14 +1,28 @@
+
 package com.banco.sistema_bancario.controller;
 
+import com.banco.sistema_bancario.dto.transfer.TransferRequestDTO;
 import com.banco.sistema_bancario.service.TransferService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("transfers")
+@RequestMapping("/transfers")
 public class TransferController {
 
-    @Autowired
-    private TransferService transferService;
+    private final TransferService transferService;
+
+    public TransferController(TransferService transferService) {
+        this.transferService = transferService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Void> transfer(@RequestBody @Valid TransferRequestDTO dto) {
+
+        transferService.transfer(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
 }

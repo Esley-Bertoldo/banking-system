@@ -1,14 +1,38 @@
+
 package com.banco.sistema_bancario.controller;
 
+import com.banco.sistema_bancario.dto.account.AccountResponseDTO;
+import com.banco.sistema_bancario.dto.transfer.TransferStatementDTO;
 import com.banco.sistema_bancario.service.AccountService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
-@RequestMapping("Accounts")
+@RequestMapping("/accounts")
 public class AccountController {
 
-    @Autowired
-    private AccountService accountService;
+    private final AccountService accountService;
+
+    public AccountController(AccountService accountService) {
+        this.accountService = accountService;
+    }
+
+    @GetMapping("/client/{cpf}")
+    public ResponseEntity<AccountResponseDTO> findByClientCpf(@PathVariable String cpf) {
+
+        AccountResponseDTO response = accountService.findByClientCpf(cpf);
+
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping("/client/{cpf}/statement")
+    public ResponseEntity<List<TransferStatementDTO>> getStatement(@PathVariable String cpf) {
+
+        List<TransferStatementDTO> response = accountService.getStatement(cpf);
+
+        return ResponseEntity.ok(response);
+    }
 }
