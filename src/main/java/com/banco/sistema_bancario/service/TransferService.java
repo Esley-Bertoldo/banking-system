@@ -152,6 +152,8 @@ public class TransferService {
                     dto.getTransactionPin()
             );
 
+            originAccount.setTransactionPin(dto.getTransactionPin());
+
         } else {
 
             if (dto.getTransactionPin() == null ||

@@ -32,7 +32,11 @@ public class AccountService {
     public AccountResponseDTO findByClientCpf(String cpf) {
 
         Account account = accountRepository.findByClient_Cpf(cpf)
-                .orElseThrow();
+                .orElseThrow(() -> new BusinessException(
+                        "ACCOUNT_NOT_FOUND",
+                        "Conta não encontrada.",
+                        HttpStatus.NOT_FOUND
+                ));
 
         return new AccountResponseDTO(
                 account.getId(),
@@ -48,7 +52,11 @@ public class AccountService {
     public List<TransferStatementDTO> getStatement(String cpf) {
 
         Account account = accountRepository.findByClient_Cpf(cpf)
-                .orElseThrow();
+                .orElseThrow(() -> new BusinessException(
+                        "ACCOUNT_NOT_FOUND",
+                        "Conta não encontrada.",
+                        HttpStatus.NOT_FOUND
+                ));
 
         List<Transfer> transfers =
                 transferRepository
