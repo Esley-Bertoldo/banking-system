@@ -35,4 +35,24 @@ public class AccountController {
 
         return ResponseEntity.ok(response);
     }
+
+
+    @PatchMapping("/client/{cpf}/deactivate")
+    public ResponseEntity<Void> deactivateAccount(@PathVariable String cpf) {
+
+        accountService.deactivateAccount(cpf);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @PatchMapping("/client/{cpf}/reactivate")
+    public ResponseEntity<Void> reactivateAccount(@PathVariable String cpf) {
+
+        accountService.reactivateAccount(cpf);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
 }

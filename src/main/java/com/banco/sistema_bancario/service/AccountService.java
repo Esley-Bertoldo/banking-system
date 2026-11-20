@@ -5,10 +5,16 @@ import com.banco.sistema_bancario.dto.account.AccountResponseDTO;
 import com.banco.sistema_bancario.dto.transfer.TransferStatementDTO;
 import com.banco.sistema_bancario.entities.Account;
 import com.banco.sistema_bancario.entities.Transfer;
+import com.banco.sistema_bancario.enums.AccountStatus;
+import com.banco.sistema_bancario.exception.BusinessException;
 import com.banco.sistema_bancario.repository.AccountRepository;
 import com.banco.sistema_bancario.repository.TransferRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -72,5 +78,74 @@ public class AccountService {
                     );
                 }).toList();
     }
+
+
+    @Transactional
+    public void deactivateAccount(String cpf) {
+
+        Account account = accountRepository.findByClient_Cpf(cpf)
+                .orElseThrow(() -> new BusinessException(
+                        "ACCOUNT_NOT_FOUND",
+                        "Conta não encontrada.",
+                        HttpStatus.NOT_FOUND
+                ));
+
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new BusinessException(
+                    "ACCOUNT_NOT_ACTIVE",
+                    "A conta não está ativa.",
+                    HttpStatus.BAD_REQUEST
+            );
+        }
+
+        if (account.getBalance().compareTo(BigDecimal.ZERO) != 0) {
+            throw new BusinessException(
+                    "ACCOUNT_WITH_BALANCE",
+                    "Não é possível desativar uma conta com saldo.",
+                    HttpStatus.BAD_REQUEST
+            );
+        }
+
+        account.setStatus(AccountStatus.DEACTIVATED);
+        account.setDeactivationDate(LocalDateTime.now());
+
+        accountRepository.save(account);
+    }
+
+
+    @Transactional
+    public void reactivateAccount(String cpf) {
+
+        Account account = accountRepository.findByClient_Cpf(cpf)
+                .orElseThrow(() -> new BusinessException(
+                        "ACCOUNT_NOT_FOUND",
+                        "Conta não encontrada.",
+                        HttpStatus.NOT_FOUND
+                ));
+
+        if (account.getStatus() != AccountStatus.DEACTIVATED) {
+            throw new BusinessException(
+                    "ACCOUNT_NOT_DEACTIVATED",
+                    "A conta não está desativada.",
+                    HttpStatus.BAD_REQUEST
+            );
+        }
+
+        LocalDateTime deadline = account.getDeactivationDate().plusDays(7);
+
+        if (LocalDateTime.now().isAfter(deadline)) {
+            throw new BusinessException(
+                    "REACTIVATION_PERIOD_EXPIRED",
+                    "O prazo de 7 dias para reativação da conta expirou.",
+                    HttpStatus.CONFLICT
+            );
+        }
+
+        account.setStatus(AccountStatus.ACTIVE);
+        account.setDeactivationDate(null);
+
+        accountRepository.save(account);
+    }
+
 
 }
