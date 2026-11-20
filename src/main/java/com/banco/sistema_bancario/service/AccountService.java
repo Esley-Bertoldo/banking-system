@@ -139,6 +139,14 @@ public class AccountService {
             );
         }
 
+        if (account.getDeactivationDate() == null) {
+            throw new BusinessException(
+                    "INVALID_DEACTIVATION_DATE",
+                    "Não foi possível identificar a data de desativação da conta.",
+                    HttpStatus.CONFLICT
+            );
+        }
+
         LocalDateTime deadline = account.getDeactivationDate().plusDays(7);
 
         if (LocalDateTime.now().isAfter(deadline)) {

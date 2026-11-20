@@ -5,9 +5,11 @@ import com.banco.sistema_bancario.dto.client.ClientRegistrationResponseDTO;
 import com.banco.sistema_bancario.entities.Account;
 import com.banco.sistema_bancario.entities.Client;
 import com.banco.sistema_bancario.entities.User;
+import com.banco.sistema_bancario.exception.BusinessException;
 import com.banco.sistema_bancario.repository.AccountRepository;
 import com.banco.sistema_bancario.repository.ClientRepository;
 import com.banco.sistema_bancario.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +36,22 @@ public class ClientService {
 
     @Transactional
     public ClientRegistrationResponseDTO register(ClientRegistrationRequestDTO dto) {
+
+        if (clientRepository.existsByCpf(dto.getCpf())) {
+            throw new BusinessException(
+                    "CPF_ALREADY_EXISTS",
+                    "Já existe um cliente cadastrado com este CPF.",
+                    HttpStatus.CONFLICT
+            );
+        }
+
+        if (clientRepository.existsByEmail(dto.getEmail())) {
+            throw new BusinessException(
+                    "EMAIL_ALREADY_EXISTS",
+                    "Já existe um cliente cadastrado com este e-mail.",
+                    HttpStatus.CONFLICT
+            );
+        }
 
         Client client = new Client(
                 dto.getName(),

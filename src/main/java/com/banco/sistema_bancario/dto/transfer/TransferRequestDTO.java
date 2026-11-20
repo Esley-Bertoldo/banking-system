@@ -1,11 +1,7 @@
 
 package com.banco.sistema_bancario.dto.transfer;
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
@@ -21,6 +17,8 @@ public class TransferRequestDTO {
 
     @NotNull
     @DecimalMin(value = "0.01", message = "O valor mínimo da transferência é R$ 0,01")
+    @DecimalMax(value = "250000.00", message = "O valor máximo da transferência é R$ 250.000,00")
+    @Digits(integer = 13, fraction = 2, message = "O valor deve possuir no máximo duas casas decimais")
     private BigDecimal amount;
 
     @Size(max = 255)
