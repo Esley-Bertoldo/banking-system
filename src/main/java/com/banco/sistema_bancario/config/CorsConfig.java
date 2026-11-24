@@ -1,4 +1,3 @@
-
 package com.banco.sistema_bancario.config;
 
 import org.springframework.context.annotation.Configuration;
@@ -13,7 +12,8 @@ public class CorsConfig implements WebMvcConfigurer {
         registry.addMapping("/**")
                 .allowedOrigins(
                         "http://localhost:3000",
-                        "http://localhost:5173"
+                        "http://localhost:5173",
+                        "https://oiink.netlify.app"
                 )
                 .allowedMethods(
                         "GET",
