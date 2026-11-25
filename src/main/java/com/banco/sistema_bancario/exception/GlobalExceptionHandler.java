@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -25,7 +26,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 ex.getCode(),
                 ex.getMessage(),
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.of("America/Sao_Paulo"))
         );
 
         return ResponseEntity.status(ex.getStatus()).body(error);
@@ -43,7 +44,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 "VALIDATION_ERROR",
                 message,
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.of("America/Sao_Paulo"))
         );
 
         return ResponseEntity.badRequest().body(error);
@@ -56,7 +57,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 "INVALID_JSON",
                 "O corpo da requisição possui um formato inválido.",
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.of("America/Sao_Paulo"))
         );
 
         return ResponseEntity.badRequest().body(error);
@@ -69,7 +70,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 "DATA_INTEGRITY_VIOLATION",
                 "Os dados informados violam uma restrição do banco de dados.",
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.of("America/Sao_Paulo"))
         );
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
@@ -83,7 +84,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(
                 "INTERNAL_SERVER_ERROR",
                 "Ocorreu um erro interno no servidor.",
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.of("America/Sao_Paulo"))
         );
 
         return ResponseEntity.internalServerError().body(error);

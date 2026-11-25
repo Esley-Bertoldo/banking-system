@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,7 +55,7 @@ public class Account {
         this.accountNumber = accountNumber;
         this.balance = BigDecimal.ZERO;
         this.status = AccountStatus.ACTIVE;
-        this.openingDate = LocalDateTime.now();
+        this.openingDate = LocalDateTime.now(ZoneId.of("America/Sao_Paulo"));
         this.client = client;
     }
 

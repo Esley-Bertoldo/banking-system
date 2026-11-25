@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Service
 public class TransferService {
@@ -120,7 +121,7 @@ public class TransferService {
             );
         }
 
-        LocalDateTime twoMinutesAgo = LocalDateTime.now().minusMinutes(2);
+        LocalDateTime twoMinutesAgo = LocalDateTime.now(ZoneId.of("America/Sao_Paulo")).minusMinutes(2);
 
         long duplicatedTransfers =
                 transferRepository.countByOriginAccount_IdAndAmountAndTransferDateAfter(

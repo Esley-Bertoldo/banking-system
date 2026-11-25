@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Entity
 @Table(name = "tb_transfer")
@@ -36,7 +37,7 @@ public class Transfer implements Serializable {
 
     public Transfer(BigDecimal amount, String description, Account originAccount, Account destinationAccount) {
         this.amount = amount;
-        this.transferDate = LocalDateTime.now();
+        this.transferDate = LocalDateTime.now(ZoneId.of("America/Sao_Paulo"));
         this.description = description;
         this.originAccount = originAccount;
         this.destinationAccount = destinationAccount;

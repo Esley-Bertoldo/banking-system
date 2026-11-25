@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @Component
@@ -24,7 +25,7 @@ public class AccountScheduler {
     @Transactional
     public void closeExpiredAccounts() {
 
-        LocalDateTime deadline = LocalDateTime.now().minusDays(7);
+        LocalDateTime deadline = LocalDateTime.now(ZoneId.of("America/Sao_Paulo")).minusDays(7);
 
         List<Account> accounts = accountRepository
                 .findByStatusAndDeactivationDateLessThanEqual(

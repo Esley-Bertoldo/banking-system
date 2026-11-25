@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 @Service
@@ -115,7 +116,7 @@ public class AccountService {
         }
 
         account.setStatus(AccountStatus.DEACTIVATED);
-        account.setDeactivationDate(LocalDateTime.now());
+        account.setDeactivationDate(LocalDateTime.now(ZoneId.of("America/Sao_Paulo")));
 
         accountRepository.save(account);
     }
@@ -149,7 +150,7 @@ public class AccountService {
 
         LocalDateTime deadline = account.getDeactivationDate().plusDays(7);
 
-        if (LocalDateTime.now().isAfter(deadline)) {
+        if (LocalDateTime.now(ZoneId.of("America/Sao_Paulo")).isAfter(deadline)) {
             throw new BusinessException(
                     "REACTIVATION_PERIOD_EXPIRED",
                     "O prazo de 7 dias para reativação da conta expirou.",
