@@ -1,4 +1,4 @@
-# Oink Bank — Banking System
+# Oink Bank - Banking System
 
 A RESTful banking backend built with **Java 25 and Spring Boot**, developed as an academic project to apply backend development concepts, layered architecture, database persistence, business rules, REST APIs, and deployment.
 
